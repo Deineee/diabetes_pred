@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>Diabetes Prediction using Logistic Regression with Elastic Net Regularization</h2>
+    <form id="predictionForm">
+        <div id="questionContainer">
+            {% for feature in feature_names %}
+                <div class="form-group question" id="question_{{ loop.index }}" style="display: none;">
+                    <label for="{{ feature }}">{{ feature }}:</label>
+                    <p class="feature-description">{{ feature_descriptions[feature] }}</p>
+                
+                    {% if feature in ['BMI', 'GenHlth', 'MentHlth', 'PhysHlth', 'Age', 'Education', 'Income'] %}
+                        <input type="number" id="{{ feature }}" name="{{ feature }}" required placeholder="Enter a value" step="any">
+                    {% else %}
+                        <div class="radio-buttons">
+                            <label class="radio-label">
+                                <input type="radio" name="{{ feature }}" value="1" required> Yes
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="{{ feature }}" value="0"> No
+                            </label>
+                        </div>
+                    {% endif %}
+                    <p class="error-message" style="color: red; display: none;"></p> <!-- 💬 Error container -->
+                </div>            
+            {% endfor %}
+        </div>  
+        <p id="result" class="prediction-result" style="display: none;"></p>    
+    </form>  
+    <div class="arrow-container">
+        <button type="button" onclick="prevQuestion()">&#8592;</button>
+        <button type="button" onclick="nextQuestion()">&#8594;</button>
+    </div>  
+    <button type="button" class="resetForm" onclick="resetForm()">Predict Again</button>    
+</body>
+</html>
